@@ -1,22 +1,27 @@
+# 事故防止 フォルダを変えただけで面倒なことになったので
+name: calligraphy
+
 services:
   # 1. Frontend (React + Nginx)
   # インターネットからの入り口を一手に引き受ける
   frontend:
     build: ./frontend
-    container_name: puranemone_frontend
     restart: unless-stopped
     depends_on:
       - backend
     # 外部(Host)へのポート開放は不要。Tunnelが内部で接続するため。
     networks:
-      - cf_tunnel_net
-      - default
+      default:
+      cf_tunnel_net:
+        # cf_tunnel_netに繋がっているのが全部frontendなのでエイリアスを設定
+        aliases:
+          - calligraphy-frontend
+
 
   # 2. Backend (Rust + Axum)
   # Frontendからのリクエスト(/api)のみを処理する
   backend:
     build: ./backend
-    container_name: puranemone_backend
     restart: unless-stopped
     depends_on:
       - db
@@ -28,7 +33,6 @@ services:
   # 3. Database (PostgreSQL)
   db:
     image: postgres:16-alpine
-    container_name: puranemone_db
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/postgresql/data

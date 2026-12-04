@@ -20,12 +20,12 @@ logs:
 
 # DBコンテナに入る
 dbshell:
-	docker exec -it puranemone_db /bin/sh
+	docker compose -f compose.yaml exec db /bin/sh
 
 # Backendコンテナに入る
 backendshell:
-	docker exec -it puranemone_backend /bin/sh
+	docker compose -f compose.yaml exec backend /bin/sh
 
 # Frontendコンテナに入る
 frontendshell:
-	docker exec -it puranemone_frontend /bin/sh
+	docker compose -f compose.yaml exec frontend /bin/sh
